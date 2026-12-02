@@ -1,0 +1,17 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}{% if object %}Edit entry{% else %}New entry{% endif %} | Fieldnotes{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">{% if object %}REFINE YOUR THOUGHTS{% else %}A FRESH PAGE{% endif %}</p>
+    <h1>{% if object %}Edit entry{% else %}Write an entry{% endif %}</h1>
+    <form method="post" class="stacked-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button class="button" type="submit">Save entry</button>
+            <a class="text-link" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'entry-list' %}{% endif %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

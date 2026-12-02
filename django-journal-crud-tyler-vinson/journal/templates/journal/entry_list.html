@@ -1,0 +1,34 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Journal entries | Fieldnotes{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR WRITING</p>
+        <h1>{% if can_moderate %}Journal entries{% else %}My entries{% endif %}</h1>
+    </div>
+    <a class="button" href="{% url 'entry-create' %}">New entry</a>
+</div>
+
+{% if entries %}
+    <div class="entry-grid">
+        {% for entry in entries %}
+            <article class="entry-card">
+                <p class="entry-date">{{ entry.updated_at|date:"M j, Y · g:i A" }}</p>
+                <h2><a href="{{ entry.get_absolute_url }}">{{ entry.title }}</a></h2>
+                <p class="entry-preview">{{ entry.body|truncatewords:28 }}</p>
+                {% if can_moderate and entry.owner != user %}
+                    <p class="owner-label">By {{ entry.owner.get_full_name|default:entry.owner.username }}</p>
+                {% endif %}
+                <a class="text-link" href="{{ entry.get_absolute_url }}">Read entry →</a>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="empty-state">
+        <h2>No entries yet</h2>
+        <p>Your journal is ready when you are.</p>
+        <a class="text-link" href="{% url 'entry-create' %}">Write your first entry →</a>
+    </section>
+{% endif %}
+{% endblock %}

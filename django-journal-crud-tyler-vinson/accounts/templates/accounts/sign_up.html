@@ -1,0 +1,16 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Sign up | Fieldnotes{% endblock %}
+{% block content %}
+<section class="form-card narrow-card">
+    <p class="eyebrow">A SPACE OF YOUR OWN</p>
+    <h1>Create an account</h1>
+    <p class="muted">Your entries are private to your account.</p>
+    <form method="post" class="stacked-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Sign up</button>
+    </form>
+    <p class="form-footer">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</section>
+{% endblock %}
